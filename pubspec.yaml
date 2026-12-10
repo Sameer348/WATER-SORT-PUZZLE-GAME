@@ -1,0 +1,31 @@
+name: prism_pour
+description: "Prism Pour – a premium, fully offline, ad-free water sort puzzle game."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+# Privacy note: every dependency below has been audited (see PRIVACY_AUDIT.md).
+# - shared_preferences: stores progress/settings in NSUserDefaults (local only).
+# - audioplayers: plays bundled audio files through AVFoundation (no network
+#   access unless a URL source is used, which this app never does).
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.3
+  audioplayers: ^6.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/levels/
+    - assets/audio/
