@@ -12,6 +12,11 @@ Last updated: 2026-12-10 · Flutter 3.47.0 / Dart 3.13 · Xcode 27.0
 | `flutter build ios --release --no-codesign` | Succeeded, Runner.app 18.8 MB |
 | Manual simulator pass | Splash, Home, Level select, Gameplay, pour, hint, hidden level + assist, Pause, Settings, Privacy checked by screenshot |
 
+## Tablet support
+On screens whose shortest side is at least 700 pt, the whole UI is laid out at a smaller logical size
+and scaled up uniformly, by up to 1.4× (`TabletScale` in `lib/app.dart`). The home column is also wider.
+This was checked on the iPad Pro 13" simulator.
+
 ## Phases
 
 | # | Phase | Status | Main files |

@@ -55,18 +55,19 @@ If you enrol, the Kids category's extra rules apply.
 2026 Sameer
 
 ## Screenshots
-`store/screenshots/6.9in/` — five 1320×2868 PNGs for the 6.9" iPhone display:
-1. `01_home.png`: "1000 calm colour puzzles"
-2. `02_gameplay.png`: "Tap, pour, sort"
-3. `03_pour.png`: "Realistic glass & liquid"
-4. `04_levels.png`: "Hidden colours & special bottles"
-5. `05_settings.png`: "No ads. No tracking. Offline."
+Six captioned screenshots per device, made by `tool/compose_store_assets.py` from real simulator captures:
 
-These are raw simulator captures from an iPhone 17 Pro, scaled to 1320×2868.
-Add the caption text in a design tool if you want captioned screenshots.
-`UIRequiresFullScreen` is set and the app supports iPad portrait, so App Store Connect
-will also ask for iPad 13" screenshots. Capture them on an iPad simulator, or remove iPad
-from *Supported Destinations* in Xcode to ship iPhone-only.
+| # | Caption | iPhone 6.9" (1320×2868) | iPad 13" (2064×2752) |
+|---|---|---|---|
+| 1 | SORT THE COLOURS: Tap, pour and relax | `iphone_6.9/01_gameplay.png` | `ipad_13/01_gameplay.png` |
+| 2 | SATISFYING POURS: Glassy bottles, flowing liquid | `iphone_6.9/02_pour.png` | `ipad_13/02_pour.png` |
+| 3 | HIDDEN COLOURS: Mystery layers to uncover | `iphone_6.9/03_hidden.png` | `ipad_13/03_hidden.png` |
+| 4 | EARN ALL 3 STARS: Solve in fewer moves | `iphone_6.9/04_victory.png` | `ipad_13/04_victory.png` |
+| 5 | 1000 LEVELS: From Beginner to Master | `iphone_6.9/05_levels.png` | `ipad_13/05_levels.png` |
+| 6 | NO ADS. NO TRACKING.: Free, calm and fully offline | `iphone_6.9/06_home.png` | `ipad_13/06_home.png` |
+
+All files are in `store/screenshots/`. Some iPad captures (the level list and the star total) show
+demo progress, which was set on the simulator for the capture.
 
 ## Review notes
 No login is needed. The app works fully offline and has no in-app purchases, ads or external links.

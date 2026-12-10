@@ -13,11 +13,24 @@ An original, offline, ad-free colour-sorting puzzle game for iOS, built with Flu
 
 ## Screenshots
 
-| Home | Gameplay | Pouring | Levels | Settings |
-|:---:|:---:|:---:|:---:|:---:|
-| <img src="store/screenshots/preview/01_home.png" width="160"> | <img src="store/screenshots/preview/02_gameplay.png" width="160"> | <img src="store/screenshots/preview/03_pour.png" width="160"> | <img src="store/screenshots/preview/04_levels.png" width="160"> | <img src="store/screenshots/preview/05_settings.png" width="160"> |
+### iPhone
 
-Full-size App Store screenshots (1320×2868, 6.9" iPhone) are in [`store/screenshots/6.9in`](store/screenshots/6.9in).
+| | | |
+|:---:|:---:|:---:|
+| <img src="store/screenshots/preview/iphone_01_gameplay.png" width="230"> | <img src="store/screenshots/preview/iphone_02_pour.png" width="230"> | <img src="store/screenshots/preview/iphone_03_hidden.png" width="230"> |
+| <img src="store/screenshots/preview/iphone_04_victory.png" width="230"> | <img src="store/screenshots/preview/iphone_05_levels.png" width="230"> | <img src="store/screenshots/preview/iphone_06_home.png" width="230"> |
+
+### iPad
+
+| | |
+|:---:|:---:|
+| <img src="store/screenshots/preview/ipad_01_gameplay.png" width="340"> | <img src="store/screenshots/preview/ipad_02_pour.png" width="340"> |
+| <img src="store/screenshots/preview/ipad_03_hidden.png" width="340"> | <img src="store/screenshots/preview/ipad_04_victory.png" width="340"> |
+| <img src="store/screenshots/preview/ipad_05_levels.png" width="340"> | <img src="store/screenshots/preview/ipad_06_home.png" width="340"> |
+
+Full-size App Store screenshots:
+[`store/screenshots/iphone_6.9`](store/screenshots/iphone_6.9) (1320×2868, 6.9" iPhone) and
+[`store/screenshots/ipad_13`](store/screenshots/ipad_13) (2064×2752, 13" iPad).
 
 ## Description
 
@@ -48,7 +61,8 @@ No ads · No tracking or analytics · No account or sign-in · No permissions ·
 |---|---|
 | [`store/icon_1024.png`](store/icon_1024.png) | App icon, 1024×1024 |
 | [`store/feature_graphic.png`](store/feature_graphic.png) | Feature graphic, 1024×500 |
-| [`store/screenshots/6.9in`](store/screenshots/6.9in) | App Store screenshots |
+| [`store/screenshots/iphone_6.9`](store/screenshots/iphone_6.9) | App Store screenshots, iPhone 6.9" (1320×2868) |
+| [`store/screenshots/ipad_13`](store/screenshots/ipad_13) | App Store screenshots, iPad 13" (2064×2752) |
 | [`store/APP_STORE_METADATA.md`](store/APP_STORE_METADATA.md) | Name, subtitle, description, keywords, age rating |
 | [`store/PRIVACY_POLICY.md`](store/PRIVACY_POLICY.md) | Privacy policy |
 | [`store/SUBMISSION_CHECKLIST.md`](store/SUBMISSION_CHECKLIST.md) | iOS submission checklist |
@@ -100,10 +114,14 @@ dart run tool/generate_levels.dart
 dart run tool/generate_audio.dart
 afconvert -f m4af -d aac -b 48000 assets/audio/music.wav assets/audio/music.m4a && rm assets/audio/music.wav
 
-# App icon, launch image, feature graphic -> build/assets, then install / compose
+# App icon + launch image -> build/brand, build/assets, then install into the Xcode project
+flutter test tool/render_brand_test.dart
 flutter test tool/render_assets_test.dart
 python3 tool/install_ios_assets.py
-python3 tool/compose_feature_graphic.py
+
+# Store graphics: icon, feature graphic, captioned iPhone + iPad screenshots.
+# Needs raw simulator captures in build/raw_screenshots (iPhone) and build/raw_ipad (iPad).
+python3 tool/compose_store_assets.py
 
 # Debug renders of the pour animation -> build/frames
 flutter test tool/render_frames_test.dart

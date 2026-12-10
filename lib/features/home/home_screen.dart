@@ -68,9 +68,11 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               child: LayoutBuilder(
                 builder: (context, c) {
                   final compact = c.maxHeight < 640;
+                  // Tablets get a wider column so the showcase fills the screen.
+                  final tablet = c.maxWidth >= 700 && c.maxHeight >= 900;
                   return Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 520),
+                      constraints: BoxConstraints(maxWidth: tablet ? 680 : 520),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 22),
                         child: Column(
@@ -94,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               ],
                             ),
                             SizedBox(height: compact ? 8 : 24),
-                            LogoText(size: compact ? 40 : 54),
+                            LogoText(size: compact ? 40 : (tablet ? 72 : 54)),
                             Expanded(child: _BottleShowcase(anim: _bob)),
                             GlassCard(
                               child: Column(
@@ -242,7 +244,7 @@ class _BottleShowcase extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final w = math.min(c.maxWidth * 0.17, c.maxHeight / 4.2);
+        final w = math.min(c.maxWidth * (c.maxWidth > 600 ? 0.2 : 0.17), c.maxHeight / 4.2);
         if (w < 16) return const SizedBox.shrink();
         return AnimatedBuilder(
           animation: anim,

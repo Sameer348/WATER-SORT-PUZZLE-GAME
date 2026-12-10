@@ -31,7 +31,7 @@ class GlassCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: solid
-              ? const [Color(0xF2302A66), Color(0xF21A1840)]
+              ? const [Color(0xFC302A66), Color(0xFC1A1840)]
               : [Colors.white.withValues(alpha: 0.16), Colors.white.withValues(alpha: 0.05)],
         ),
         border: Border.all(color: AppColors.stroke),

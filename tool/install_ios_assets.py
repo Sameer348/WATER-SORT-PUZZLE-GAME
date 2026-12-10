@@ -1,9 +1,9 @@
-"""Resizes build/assets/*.png into the iOS asset catalog (app icon + launch image)."""
+"""Resizes build/brand/icon_1024.png and build/assets/launch.png into the iOS asset catalog (app icon + launch image)."""
 import json, os
 from PIL import Image
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-icon = Image.open(os.path.join(root, 'build/assets/icon_1024.png')).convert('RGB')  # App Store: no alpha
+icon = Image.open(os.path.join(root, 'build/brand/icon_1024.png')).convert('RGB')  # App Store: no alpha
 appicon = os.path.join(root, 'ios/Runner/Assets.xcassets/AppIcon.appiconset')
 contents = json.load(open(os.path.join(appicon, 'Contents.json')))
 for img in contents['images']:

@@ -1,4 +1,5 @@
-// Renders the app icon and launch-screen artwork with the game's own
+// Renders the launch-screen artwork (and the original icon, superseded by
+// tool/render_brand_test.dart) with the game's own
 // CustomPainter bottle renderer. Run with:
 //   flutter test tool/render_assets_test.dart
 // then `python3 tool/install_ios_assets.py` to resize into the Xcode catalog.
@@ -101,41 +102,5 @@ void main() {
     ]);
     _bottle(c2, Offset(lw - 90 - bw, lh - bh - 40), bw, const [LiquidSegment(4, 2), LiquidSegment(1, 1)]);
     await _save(await rec2.endRecording().toImage(lw.toInt(), lh.toInt()), 'build/assets/launch.png');
-    // ---- Feature graphic background 1024×500 (text is added by
-    // tool/compose_feature_graphic.py, since tests have no real fonts) -------
-    const fw = 1024.0, fh = 500.0;
-    final rec3 = ui.PictureRecorder();
-    final c3 = Canvas(rec3);
-    final frect = const Offset(0, 0) & const Size(fw, fh);
-    c3.drawRect(
-      frect,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF1B1446), Color(0xFF3A2A7A), Color(0xFF145060)],
-        ).createShader(frect),
-    );
-    c3.drawCircle(
-      const Offset(fw * 0.74, fh * 0.55),
-      300,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [const Color(0xFF7DF9FF).withValues(alpha: 0.28), const Color(0x007DF9FF)],
-        ).createShader(Rect.fromCircle(center: const Offset(fw * 0.74, fh * 0.55), radius: 300)),
-    );
-    const fbw = 92.0;
-    final fbh = fbw * BottleGeometry.aspect(BottleShape.classic);
-    const base = fh - 50;
-    final bottles = <(double, List<LiquidSegment>)>[
-      (560, const [LiquidSegment(4, 2), LiquidSegment(1, 1)]),
-      (680, const [LiquidSegment(0, 1), LiquidSegment(8, 1), LiquidSegment(7, 1), LiquidSegment(2, 1)]),
-      (800, const [LiquidSegment(6, 1), LiquidSegment(5, 2)]),
-      (920, const [LiquidSegment(3, 4)]),
-    ];
-    for (final (x, segs) in bottles) {
-      _bottle(c3, Offset(x - fbw / 2, base - fbh), fbw, segs);
-    }
-    await _save(await rec3.endRecording().toImage(fw.toInt(), fh.toInt()), 'build/assets/feature_bg.png');
   });
 }

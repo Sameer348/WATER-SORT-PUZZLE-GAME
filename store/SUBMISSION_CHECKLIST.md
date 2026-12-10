@@ -38,7 +38,7 @@ flutter build ios --release --no-codesign
 ## App Store Connect
 - ☐ Create the app record (name, primary language, bundle ID, SKU)
 - ☐ Paste the metadata from `store/APP_STORE_METADATA.md`
-- ☐ Upload screenshots from `store/screenshots/6.9in/` (add iPad screenshots, or make the app iPhone-only)
+- ☐ Upload screenshots: iPhone 6.9" from `store/screenshots/iphone_6.9/`, iPad 13" from `store/screenshots/ipad_13/`
 - ☐ App Privacy: "Data Not Collected"
 - ☐ Age rating questionnaire: all "None" (expected 4+)
 - ☐ Host `store/PRIVACY_POLICY.md` publicly and enter its URL; add a Support URL
