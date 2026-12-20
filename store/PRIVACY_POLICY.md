@@ -1,8 +1,8 @@
 # Privacy Policy — Prism Pour
 
-_Last updated: 10 December 2026_
+_Last updated: 20 December 2026_
 
-Prism Pour ("the app") is a single-player puzzle game made by Sameer.
+Prism Pour ("the app") is a single-player puzzle game for Android and iOS.
 
 ## Summary
 The app does not collect, store on a server, share or sell any personal information.
@@ -30,8 +30,8 @@ across other companies' apps or websites.
 The app works entirely offline. All levels, graphics, sounds and music are bundled inside it.
 
 ## Permissions
-The app does not request access to your camera, microphone, location, contacts, photos
-or tracking.
+The app does not request access to your camera, microphone, location, contacts, photos,
+storage or tracking, on Android or on iOS.
 
 ## Children
 The app does not collect personal information from anyone, including children under 13.
@@ -40,4 +40,4 @@ The app does not collect personal information from anyone, including children un
 If this policy changes, we will update this page and the "Last updated" date.
 
 ## Contact
-Open an issue at https://github.com/Sameer348/WATER-SORT-PUZZLE-GAME/issues
+If you have any questions about this policy, email **ravisuravat71@gmail.com**.
